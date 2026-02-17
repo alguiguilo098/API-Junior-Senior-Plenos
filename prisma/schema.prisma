@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+  
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Junior{
+  id String @id @default(uuid())
+  name String
+  age Int
+  seniorId String
+  senior Plenos @relation(fields: [seniorId], references: [id])
+}
+
+model Senior {
+  id    String @id @default(uuid())
+  name  String
+  age   Int
+  breed String
+
+}
+
+model Plenos{
+  id String @id @default(uuid())
+  name String
+  age Int
+  junior Junior[]
+}
+
+
